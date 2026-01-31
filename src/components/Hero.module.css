@@ -1,0 +1,100 @@
+.hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--background);
+    text-align: center;
+}
+
+.bgMesh {
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    top: -25%;
+    left: -25%;
+    background-image: radial-gradient(at 40% 20%, hsla(274, 85%, 55%, 0.15) 0, transparent 50%),
+        radial-gradient(at 80% 0%, hsla(51, 100%, 50%, 0.1) 0, transparent 50%),
+        radial-gradient(at 0% 50%, hsla(274, 85%, 55%, 0.1) 0, transparent 50%);
+    filter: blur(60px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    max-width: 1000px;
+    padding: 0 1.5rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    background: rgba(106, 13, 173, 0.05);
+    /* Very light primary */
+    border: 1px solid rgba(106, 13, 173, 0.1);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 2rem;
+    font-family: var(--font-outfit);
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--foreground);
+}
+
+.highlight {
+    position: relative;
+    display: inline-block;
+    color: var(--primary);
+}
+
+/* Optional: Underline decoration for highlight */
+.highlight::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 10px;
+    bottom: 5px;
+    left: 0;
+    background: var(--secondary);
+    opacity: 0.3;
+    z-index: -1;
+    border-radius: 4px;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--foreground-muted);
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+    .title {
+        font-size: 5rem;
+    }
+
+    .subtitle {
+        font-size: 1.5rem;
+    }
+}
